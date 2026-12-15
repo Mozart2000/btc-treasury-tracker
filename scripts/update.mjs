@@ -661,6 +661,27 @@ async function toUSD(currency) {
 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
 
+// Debt, preferred, and cash of 0 are balances. Null or non-finite means the
+// figure is missing, and the component sum cannot be used. A negative result
+// (cash above debt and preferred) is left negative so the senior-claims clamp
+// can take it to zero.
+export function componentClaimsUsd(debt, preferred, cash, strc = 0) {
+  const claims = (debt ?? NaN) + (preferred ?? NaN) - (cash ?? NaN) - strc;
+  return Number.isFinite(claims) ? claims : null;
+}
+
+// Same clamp as CEBE mNAV: senior claims are a fraction of BTC holdings, from 0 to 1.
+export function clampedSeniorFraction(fiatClaims, btcPrice, btcHeld, btcClaimStatic = 0) {
+  if (!Number.isFinite(fiatClaims) || !(btcPrice > 0) || !(btcHeld > 0)) return null;
+  return Math.min(1, Math.max(0, (fiatClaims / btcPrice + btcClaimStatic) / btcHeld));
+}
+
+// Missing debt, preferred, or cash omits EV. Zero does not.
+export function enterpriseValueUsd(mcap, debt, preferred, cash) {
+  if (![mcap, debt, preferred, cash].every((n) => typeof n === 'number' && Number.isFinite(n))) return null;
+  return mcap + debt + preferred - cash;
+}
+
 const disclosurePages = new Map();
 function loadMetaplanetDisclosures(url) {
   if (!disclosurePages.has(url)) {
@@ -712,6 +733,8 @@ export async function main() {
       balance_sheet_source: m.source || f.source || null,
       cebe_tracker: f.ticker ? { cebe_mnav_live: num(f.cebe_mnav_live), cebe_sats_live: num(f.cebe_sats_live), senior_claims_pct_live: num(f.senior_claims_pct_live), stock_price_usd: num(f.stock_price), stock_venue: f.stock_price_venue, url: `https://cebetracker.io/company/${f.ticker}/` } : null,
     };
+    if (typeof co.note === 'string' && co.note.trim()) row.note = co.note.trim();
+    if (typeof co.note_title === 'string' && co.note_title.trim()) row.note_title = co.note_title.trim();
     if (m.basic_shares === undefined) {
       const resolved = resolveShareCount({
         cebeShares: Number.isInteger(num(f.basic_shares)) ? num(f.basic_shares) : null,
@@ -778,15 +801,16 @@ export async function main() {
       row.market_cap_usd = mcap;
       row.btc_nav_usd = btcNav;
       row.basic_mnav = mcap / btcNav;
-      if (row.debt_usd !== null && row.preferred_usd !== null && row.cash_usd !== null) {
-        row.ev_usd = mcap + row.debt_usd + row.preferred_usd - row.cash_usd;
-        row.ev_mnav = row.ev_usd / btcNav;
+      const ev = enterpriseValueUsd(mcap, row.debt_usd, row.preferred_usd, row.cash_usd);
+      if (ev !== null) {
+        row.ev_usd = ev;
+        row.ev_mnav = ev / btcNav;
       }
       // CEBE construction (https://cebetracker.io/api/docs#the-formula)
       const fiatClaims = row.net_claims_usd !== null ? row.net_claims_usd
-        : (row.debt_usd ?? NaN) + (row.preferred_usd ?? NaN) - (row.cash_usd ?? NaN) - row.strc_holdings_usd;
-      if (isFinite(fiatClaims)) {
-        const claims = Math.min(1, Math.max(0, (fiatClaims / P + row.btc_claim_static) / B));
+        : componentClaimsUsd(row.debt_usd, row.preferred_usd, row.cash_usd, row.strc_holdings_usd);
+      const claims = clampedSeniorFraction(fiatClaims, P, B, row.btc_claim_static);
+      if (claims !== null) {
         row.senior_claims_pct = claims * 100;
         row.cebe_sats = Math.round(B * (1 - claims) / S * 1e8);
         row.cebe_mnav = claims < 1 ? mcap / (B * (1 - claims) * P) : null;
