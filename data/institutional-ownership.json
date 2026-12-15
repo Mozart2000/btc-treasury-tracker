@@ -633,6 +633,199 @@
       "fetched_at": "2026-12-15T07:32:31.693Z",
       "attempted_at": "2026-12-15T07:32:31.693Z",
       "last_error": null
+    },
+    "superplanet": {
+      "ok": true,
+      "reported": true,
+      "institutional_shares": 87380,
+      "holders_count": 22,
+      "as_of": "2026-09-30",
+      "source": "Nasdaq institutional holdings (Form 13F)",
+      "source_url": "https://www.nasdaq.com/market-activity/stocks/SUPA/institutional-holdings",
+      "positions": [
+        {
+          "name": "Vanguard Capital Management Llc",
+          "shares": 24527,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464",
+          "group": "owners"
+        },
+        {
+          "name": "Ameritas Advisory Services, Llc",
+          "shares": 18000,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/ameritas-advisory-services-llc-1200121",
+          "group": "owners"
+        },
+        {
+          "name": "Jane Street Group, Llc",
+          "shares": 12100,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/jane-street-group-llc-934867",
+          "group": "owners"
+        },
+        {
+          "name": "Geode Capital Management, Llc",
+          "shares": 11114,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/geode-capital-management-llc-396991",
+          "group": "owners"
+        },
+        {
+          "name": "Sbi Securities Co., Ltd.",
+          "shares": 7380,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/sbi-securities-co-ltd-1307986",
+          "group": "owners"
+        },
+        {
+          "name": "Ubs Group Ag",
+          "shares": 6925,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/ubs-group-ag-940594",
+          "group": "owners"
+        },
+        {
+          "name": "Vanguard Fiduciary Trust Co",
+          "shares": 4733,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/vanguard-fiduciary-trust-co-49733",
+          "group": "owners"
+        },
+        {
+          "name": "Arax Advisory Partners",
+          "shares": 2092,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/arax-advisory-partners-1015595",
+          "group": "owners"
+        },
+        {
+          "name": "Tower Research Capital Llc (Trc)",
+          "shares": 317,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/tower-research-capital-llc-trc-900020",
+          "group": "owners"
+        },
+        {
+          "name": "Osaic Holdings, Inc.",
+          "shares": 75,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/osaic-holdings-inc-1005633",
+          "group": "owners"
+        },
+        {
+          "name": "Wells Fargo & Company/Mn",
+          "shares": 75,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/wells-fargo--companymn-8130",
+          "group": "owners"
+        },
+        {
+          "name": "Blackrock, Inc.",
+          "shares": 29,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/blackrock-inc-1287173",
+          "group": "owners"
+        },
+        {
+          "name": "Jpmorgan Chase & Co",
+          "shares": 3,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/jpmorgan-chase--co-8702",
+          "group": "owners"
+        },
+        {
+          "name": "Morgan Stanley",
+          "shares": 2,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/morgan-stanley-5929",
+          "group": "owners"
+        },
+        {
+          "name": "Northwestern Mutual Wealth Management Co",
+          "shares": 2,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/northwestern-mutual-wealth-management-co-664207",
+          "group": "owners"
+        },
+        {
+          "name": "Citigroup Inc",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/citigroup-inc-12025",
+          "group": "owners"
+        },
+        {
+          "name": "Federation Des Caisses Desjardins Du Quebec",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/federation-des-caisses-desjardins-du-quebec-1296406",
+          "group": "owners"
+        },
+        {
+          "name": "Group One Trading Llc",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/group-one-trading-llc-127309",
+          "group": "owners"
+        },
+        {
+          "name": "Jones Financial Companies Lllp",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/jones-financial-companies-lllp-17227",
+          "group": "owners"
+        },
+        {
+          "name": "Main Street Group, Ltd",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/main-street-group-ltd-1286765",
+          "group": "owners"
+        },
+        {
+          "name": "Root Financial Partners, Llc",
+          "shares": 1,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/root-financial-partners-llc-1257822",
+          "group": "owners"
+        },
+        {
+          "name": "Barclays Plc",
+          "shares": 0,
+          "as_of": "2026-09-30",
+          "source": "Form 13F",
+          "url": "https://www.nasdaq.com/market-activity/institutional-portfolio/barclays-plc-58372",
+          "group": "owners"
+        }
+      ],
+      "beneficial": [],
+      "register": [],
+      "notes": [],
+      "fetched_at": "2026-12-15T20:43:48.961Z",
+      "attempted_at": "2026-12-15T20:43:48.961Z",
+      "last_error": null
     }
   }
 }

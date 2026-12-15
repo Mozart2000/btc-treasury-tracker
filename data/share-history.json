@@ -159,6 +159,14 @@
         "source": "8-K Dec 14, 2026 (acc 0001628280-26-078732), as of Dec 11, 2026; no consolidated indebtedness as of Oct 23, 2026 from 424B5 Oct 26, 2026 (acc 0000950103-26-016137), carried; priced at the 2026-12-13 close. EDGAR VERIFIED: https://www.sec.gov/Archives/edgar/data/1920406/000162828026078732/asst-20261214.htm",
         "recorded_at": "2026-12-15T07:32:30.683Z"
       }
+    ],
+    "superplanet": [
+      {
+        "as_of": "2026-12-14",
+        "basic_shares": 49565986,
+        "source": "8-K acc 0001437749-26-039565, filed 2026-12-14 (accepted 13:02:33Z), Item 8.01: during the period from 2026-12-09 through 2026-12-11 Superplanet, Inc. purchased eight (8) Bitcoin at an average purchase price of approximately $47,467.97 per Bitcoin; the 8-K states no total held; https://www.sec.gov/Archives/edgar/data/1621672/000143774926039565/slgg20261213_8k.htm. Holdings 2,168 are derived, 2,160 at 2026-12-07 (8-K acc 0001437749-26-038993) plus the 8, EST. Shares 49,565,986: common 48,897,963 and pre-funded 668,023 as of 2026-12-09, as filed (Exhibit 10.1 to 8-K acc 0001437749-26-039771, Section 5.4, p10); the sum derived, EST. Debt, preferred and cash carried from 8-K filed 2026-12-10, acc 0001437749-26-039305, EST.",
+        "recorded_at": "2026-12-15T20:43:47.963Z"
+      }
     ]
   }
 }
