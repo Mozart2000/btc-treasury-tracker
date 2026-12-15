@@ -293,7 +293,10 @@ async function load() {
     const tracker = trackerLive != null
       ? `<span class="s"><a href="${c.cebe_tracker.url}" style="color:inherit" title="${esc(trackerTitle)}">cebetracker: ${trackerLive.toFixed(2)}×${trackerStale ? ' (CEBE share count)' : ''}</a></span>`
       : '';
-    const company = `<td class="name"><a href="${c.website}" target="_blank" rel="noopener">${c.name}</a><span class="s">${c.ticker} · ${c.exchange}</span></td>`;
+    const companyNote = c.note
+      ? `<span class="s" title="${esc(c.note_title || c.note)}">${esc(c.note)}</span>`
+      : '';
+    const company = `<td class="name"><a href="${c.website}" target="_blank" rel="noopener">${c.name}</a><span class="s">${c.ticker} · ${c.exchange}</span>${companyNote}</td>`;
     valuation.push(`<tr>
       ${company}
       ${stockPriceCell(c)}

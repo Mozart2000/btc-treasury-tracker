@@ -1,5 +1,5 @@
 {
-  "_readme": "Add a company by appending an object to `companies`. `cebeTicker` = ticker used by https://cebetracker.io/api/v1/companies.json (balance-sheet source). `quote` = Yahoo Finance symbol for the stock price used in market cap and mNAV (e.g. MSTR, ASST, 3350.T). `currency` = currency of that quote; non-USD quotes are converted with Yahoo FX (e.g. JPY=X). `display_quote` = optional Yahoo symbol shown in the Stock price cell (e.g. MPJPY). It does not change market cap, mNAV, or residual NAV. The cell also shows `quote`'s latest regular-session close. If `display_quote` fails, the cell shows `quote` and a note. `manual` = optional overrides used when the CEBE feed lacks a company or you want to pin a value from a filing (btc_holdings, debt_usd, preferred_usd, cash_usd, strc_holdings_usd, basic_shares, diluted_shares, source, as_of). Manual values WIN over the feed, so remove them once stale. `share_count` = optional basic-share override from a filing (`basic_shares`, `as_of`, `source`, `url`, optional `cash_spent_jpy`). It replaces CEBE's basic shares only while `as_of` is newer than CEBE's `as_of`. When CEBE's date moves past it, the feed is used again, including cash. `cash_spent_jpy` is cash spent on that filing, converted at the live USD/JPY rate: it is subtracted from CEBE cash and added to CEBE net claims, because residual NAV subtracts net claims. Market cap, basic mNAV, EV mNAV, residual NAV/share, the computed CEBE mNAV, shares outstanding, and Δ Shares all use the override count. CEBE Tracker's own published mNAV does not. `filings` = optional freshness check. Figures stay on the CEBE/manual values. `filings.source` `sec` with `filings.cik` (10-digit CIK) records the latest 8-K, 8-K/A, 10-Q, 10-Q/A, 10-K, or 10-K/A from EDGAR. Optional `filings.ticker` overrides `ticker` when the EDGAR symbol differs. A legacy `sec_cik` (and optional `sec_ticker`) still selects the SEC check. `filings.source` `metaplanet` (or `tdnet`) reads Metaplanet's TDnet disclosure list at `filings.url`, default https://metaplanet.jp/en/shareholders/disclosures. Metaplanet does not file with the SEC.",
+  "_readme": "Add a company by appending an object to `companies`. `cebeTicker` = ticker used by https://cebetracker.io/api/v1/companies.json (balance-sheet source). `quote` = Yahoo Finance symbol for the stock price used in market cap and mNAV (e.g. MSTR, ASST, 3350.T). `currency` = currency of that quote; non-USD quotes are converted with Yahoo FX (e.g. JPY=X). `display_quote` = optional Yahoo symbol shown in the Stock price cell (e.g. MPJPY). It does not change market cap, mNAV, or residual NAV. The cell also shows `quote`'s latest regular-session close. If `display_quote` fails, the cell shows `quote` and a note. `manual` = optional overrides used when the CEBE feed lacks a company or you want to pin a value from a filing (btc_holdings, debt_usd, preferred_usd, cash_usd, strc_holdings_usd, basic_shares, diluted_shares, source, as_of). Manual values WIN over the feed, so remove them once stale. `share_count` = optional basic-share override from a filing (`basic_shares`, `as_of`, `source`, `url`, optional `cash_spent_jpy`). It replaces CEBE's basic shares only while `as_of` is newer than CEBE's `as_of`. When CEBE's date moves past it, the feed is used again, including cash. `cash_spent_jpy` is cash spent on that filing, converted at the live USD/JPY rate: it is subtracted from CEBE cash and added to CEBE net claims, because residual NAV subtracts net claims. Market cap, basic mNAV, EV mNAV, residual NAV/share, the computed CEBE mNAV, shares outstanding, and Δ Shares all use the override count. CEBE Tracker's own published mNAV does not. `filings` = optional freshness check. Figures stay on the CEBE/manual values. `filings.source` `sec` with `filings.cik` (10-digit CIK) records the latest 8-K, 8-K/A, 10-Q, 10-Q/A, 10-K, or 10-K/A from EDGAR. Optional `filings.ticker` overrides `ticker` when the EDGAR symbol differs. A legacy `sec_cik` (and optional `sec_ticker`) still selects the SEC check. `filings.source` `metaplanet` (or `tdnet`) reads Metaplanet's TDnet disclosure list at `filings.url`, default https://metaplanet.jp/en/shareholders/disclosures. Metaplanet does not file with the SEC. Optional `note` is a short label under the company name in both tables. Optional `note_title` is the hover text. Use them when one company's bitcoin is already inside another's reported holdings, so the rows are not additive. A preferred, debt, or cash figure of 0 is a real balance; only a missing figure is omitted from EV and from the senior-claims sum.",
   "companies": [
     {
       "id": "strategy",
@@ -30,6 +30,8 @@
         "source": "metaplanet",
         "url": "https://metaplanet.jp/en/shareholders/disclosures"
       },
+      "note": "Includes consolidated SUPA BTC",
+      "note_title": "Metaplanet consolidates Superplanet (Nasdaq: SUPA). Superplanet's bitcoin is included in Metaplanet's consolidated holdings, so the SUPA row is not additive with this one. Joint release, Dec 2, 2026: https://metaplanet.jp/disclosure-pdf/140120261202590980.pdf",
       "manual": {}
     },
     {
@@ -49,6 +51,24 @@
         "diluted_shares": 130044690,
         "diluted_shares_source": "Strive 8-K filed 2026-11-02 (as of 2026-10-30), Assumed Fully Diluted Shares, accession 0001628280-26-068660: https://www.sec.gov/Archives/edgar/data/1920406/000162828026068660/asst-20261102.htm"
       }
+    },
+    {
+      "id": "superplanet",
+      "name": "Superplanet",
+      "ticker": "SUPA",
+      "exchange": "Nasdaq",
+      "cebeTicker": "SUPA",
+      "quote": "SUPA",
+      "currency": "USD",
+      "website": "https://www.superplanet.com/",
+      "filings": {
+        "source": "sec",
+        "cik": "0001621672"
+      },
+      "note": "BTC consolidated into Metaplanet",
+      "note_title": "Superplanet is a consolidated subsidiary of Metaplanet (about 92.2% of issued common stock at the Dec 1, 2026 closing, a board majority, and a five-year lock-up). Bitcoin on this row is included in Metaplanet's consolidated holdings, so the two rows should not be added together. Joint release, Dec 2, 2026: https://metaplanet.jp/disclosure-pdf/140120261202590980.pdf",
+      "manual": {},
+      "_sources": "Figures come from the CEBE feed (ticker SUPA), which cites the Superplanet 8-Ks. Do not pin manual balances over that feed while it is current. Checked against filings, not copied in as overrides: Metaplanet joint release TDnet 140120261202590980 (https://metaplanet.jp/disclosure-pdf/140120261202590980.pdf, Dec 2, 2026) — closing Dec 1, 2026, in-kind contribution of 2,100 BTC plus $2.5M, 2,155 BTC held at close at an average of about $63,124, consolidated into Metaplanet. 8-K acc 0001437749-26-038993 (filed Dec 7, 2026) — 2,160 BTC as of Dec 7, 2026. 8-K acc 0001437749-26-039565 (filed Dec 14, 2026) — 8 BTC purchased Dec 9–11, 2026; it states no new total. Exhibit 10.1 to 8-K acc 0001437749-26-039771, Section 5.4 — as of Dec 9, 2026, 48,897,963 common shares outstanding and pre-funded warrants for 668,023 shares. That 8-K's Nasdaq exchange cap is 9,774,703 shares, 19.99% of common outstanding immediately prior. 8-K acc 0001437749-26-039305 (filed Dec 10, 2026) — 2,500 shares of Junior Liquidity Support Preferred issued at $100 stated value for $2,500,000; the up-to-$210M subscription right is not outstanding. The same Dec 14 8-K signs a ChEF equity line of up to $210M with Chardan that is not effective and is not debt or shares. Strategic Alliance Preferred (100 shares, same exhibit) has no liquidation preference. EDGAR submissions list ticker SUPA (formerly SLGG). Yahoo chart symbol SUPA; SLGG is delisted."
     }
   ]
 }

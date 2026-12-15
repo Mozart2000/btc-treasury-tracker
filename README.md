@@ -10,7 +10,9 @@ Append an entry to `config/companies.json` (see `_readme` there). If CEBE Tracke
 - `{"source":"sec","cik":"0001050446"}` records the latest 8-K, 8-K/A, 10-Q, 10-Q/A, 10-K, or 10-K/A from EDGAR, and the page links to that filing. The script checks the CIK on EDGAR (the company-ticker list when that file is reachable, and the submissions record’s CIK and tickers) and skips the filing if they do not match. Optional `ticker` overrides `ticker` when the EDGAR symbol differs from the display ticker. A legacy `sec_cik` (and optional `sec_ticker`) still selects this check.
 - `{"source":"metaplanet","url":"https://metaplanet.jp/en/shareholders/disclosures"}` reads Metaplanet’s TDnet disclosure list. Metaplanet does not file with the SEC. `url` is optional and defaults to that page (`source` may also be `"tdnet"`). The page redirects to `/en/disclosures`.
 
-CEBE feed tickers today: MSTR, MTPLF, ASST, TSWCF, ALCPB, OBTC3, SVIA, NAKA, DDC, HOGPF, XXI, CASH3.
+CEBE feed tickers today: MSTR, MTPLF, ASST, SUPA, TSWCF, ALCPB, OBTC3, SVIA, NAKA, DDC, HOGPF, XXI, CASH3.
+
+Optional `note` (hover text in `note_title`) is a short label under the company name in both tables. Superplanet’s note says its bitcoin is consolidated into Metaplanet, and Metaplanet’s note says the SUPA row is already inside that figure. The rows are not additive. The page does not sum companies. A preferred, debt, or cash value of 0 is a real balance and stays in EV and in the senior-claims sum; only a missing value is left out.
 
 ## Run locally
     node scripts/update.mjs && npx serve site   # or: python3 -m http.server -d site
